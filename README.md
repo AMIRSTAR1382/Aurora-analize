@@ -1,73 +1,94 @@
+<div align="center">
+
 # ✦ Aurora Analytics
 
-A modern, animated analytics dashboard for the desktop — built entirely in Python.
+**A modern, animated analytics dashboard for the desktop — built entirely in Python.**
 
-Aurora Analytics is a UI-focused portfolio project that shows how far a Python desktop app can be pushed visually: a dark glassmorphism-inspired interface, smooth micro-interactions, and data-driven charts, all running natively with no browser or web stack involved.
+Dark glassmorphism UI · real data from CSV · interactive charts · no browser required
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-6c5ce7?style=flat-square&logo=python&logoColor=white)
-![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-00d2d3?style=flat-square)
-![Matplotlib](https://img.shields.io/badge/Charts-Matplotlib-ff6b6b?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-f2f4ff?style=flat-square)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-6c5ce7?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-00d2d3?style=flat-square)](https://github.com/TomSchimansky/CustomTkinter)
+[![Matplotlib](https://img.shields.io/badge/Charts-Matplotlib-ff6b6b?style=flat-square)](https://matplotlib.org/)
+[![Windows](https://img.shields.io/badge/App-Windows%20.exe-feca57?style=flat-square&logo=windows&logoColor=white)](#-build-a-windows-app)
+[![License](https://img.shields.io/badge/License-MIT-f2f4ff?style=flat-square)](LICENSE)
+
+<br>
+
+<img src="docs/demo.gif" alt="Aurora Analytics in action: metric cards counting up, a chart tooltip following the data, and switching between pages" width="900">
+
+</div>
 
 ---
 
-## ✨ Features
+## Why Aurora?
 
-- **Modern dark UI** — a custom-built dark theme with a cohesive color system (deep navy background, purple/cyan accent palette) instead of default Tkinter styling.
-- **Real data from CSV files** — every number comes from the files in `data/`. Edit or replace them and the dashboard reloads within 2 seconds. A broken file shows a clear message (file and line) while the last good data stays on screen.
-- **Animated metric cards** — key stats count up from 0 with an eased (cubic ease-out) animation. Each card compares the last 7 days with the 7 days before, colored by whether the change is good news (a rising bounce rate shows red).
-- **Interactive charts** — 30-day line charts with dates and a hover tooltip, plus a traffic-sources donut that resizes with the window.
-- **Four data pages** — Overview, Performance, Audience and Engagement, plus a Settings page for your display name and data source.
-- **Live clock** — a real-time header clock that ticks on the second.
-- **Responsive layout** — built on a grid system that adapts to window resizing.
+Most Python desktop apps look like… Python desktop apps. Aurora is a portfolio project built to prove they don't have to: it takes the look and feel of a modern web dashboard — elevated cards, a cohesive color system, smooth motion — and renders it natively with CustomTkinter and Matplotlib.
 
-## 🖥️ Tech Stack
+It isn't just a pretty mock-up either. Point it at your own CSV exports and it becomes a working dashboard that updates itself as your data changes.
 
-| Layer | Library |
-|---|---|
-| UI framework | [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (built on Tkinter) |
-| Charts | [Matplotlib](https://matplotlib.org/) (embedded via `FigureCanvasTkAgg`) |
-| Language | Python 3.9+ |
+## ✨ Highlights
 
-No web framework, no Electron, no browser runtime — just native Python rendering a polished, animated GUI.
+- 🎨 **Web-grade dark UI** — a hand-tuned navy-and-neon theme instead of default Tkinter styling.
+- 📂 **Your data, live** — reads plain CSV files and reloads automatically within 2 seconds when they change.
+- 🔢 **Animated metric cards** — values count up with a cubic ease-out; each card compares the last 7 days with the 7 before and colors the change by whether it's good news.
+- 📈 **Interactive charts** — 30-day trends with dates and a hover tooltip, plus a traffic-sources donut that scales with the window.
+- 🧭 **Four data pages** — Overview, Performance, Audience and Engagement, plus Settings.
+- 🛡️ **Friendly errors** — a broken file shows exactly which file and line is wrong, while the last good data stays on screen.
+- 🪟 **Ships as an app** — package it into a double-clickable Windows `.exe` with one command.
 
-## 📦 Installation
+## 📸 Screenshots
+
+| Overview | Performance |
+|:---:|:---:|
+| ![Overview page: revenue, users, conversion and session cards above a revenue trend chart with a tooltip and a traffic sources donut](docs/screenshots/overview.png) | ![Performance page: revenue, conversions, conversion rate and order value cards above revenue and conversion rate charts](docs/screenshots/performance.png) |
+| **Audience** | **Engagement** |
+| ![Audience page: active users, new users, sessions and sessions per user cards above an active users chart and a traffic sources donut](docs/screenshots/audience.png) | ![Engagement page: session length, pages per session, bounce rate and page views cards above session duration and bounce rate charts](docs/screenshots/engagement.png) |
+
+## 🚀 Quick Start
 
 ```bash
-# Clone the repository
-git clone https://github.com/<your-username>/aurora-analytics.git
-cd aurora-analytics
-
-# Install dependencies
+git clone https://github.com/AMIRSTAR1382/Aurora-analize.git
+cd Aurora-analize
 pip install -r requirements.txt
-
-# Run the app
 python aurora_analytics_dashboard.py
 ```
 
-## 🚀 Usage
+The app opens with 60 days of sample data, so there's something to explore right away.
 
-The dashboard opens at `1180x720` (resizable, min `1000x640`) with the Overview page. Use the sidebar to switch pages:
+## 🧭 What's Inside
 
 | Page | Cards | Charts |
 |---|---|---|
-| Overview | Revenue, active users, conversion rate, avg. session | Revenue trend, traffic sources |
-| Performance | Revenue, conversions, conversion rate, avg. order value | Revenue trend, conversion rate |
-| Audience | Active users, new users, sessions, sessions per user | Active users, traffic sources |
-| Engagement | Avg. session, pages per session, bounce rate, page views | Session duration, bounce rate |
-| Settings | Display name, data source details | — |
+| **Overview** | Revenue · Active users · Conversion rate · Avg. session | Revenue trend · Traffic sources |
+| **Performance** | Revenue · Conversions · Conversion rate · Avg. order value | Revenue trend · Conversion rate |
+| **Audience** | Active users · New users · Sessions · Sessions per user | Active users · Traffic sources |
+| **Engagement** | Avg. session · Pages per session · Bounce rate · Page views | Session duration · Bounce rate |
+| **Settings** | Your display name · Data source details | — |
 
-Hover over a line chart to see the exact value for each day.
+## 📊 Bring Your Own Data
 
-## 📊 Data Files
+Everything on screen comes from three files in the `data/` folder. Replace them with exports from Excel, Google Sheets or your analytics tool — keep the column names and Aurora does the rest.
 
-The app reads three files from the `data/` folder next to it. The repository ships sample data so it works out of the box — replace it with your own exports from Excel, Google Sheets or any other tool.
+| File | What it holds |
+|---|---|
+| `data/daily.csv` | One row per day (at least 14 days) |
+| `data/traffic_sources.csv` | Sessions per traffic source |
+| `data/settings.json` | Your display name, saved from the Settings page |
 
-**`data/daily.csv`** — one row per day, at least 14 days, dates as `YYYY-MM-DD`, numbers 0 or more:
+<details>
+<summary><b>CSV format details</b></summary>
+<br>
+
+**`daily.csv`** — dates as `YYYY-MM-DD`, all numbers 0 or more:
+
+```csv
+date,revenue,active_users,new_users,sessions,conversions,avg_session_min,pages_per_session,bounce_rate
+2026-11-29,1662.62,1223,338,1929,82,3.18,4.04,40.3
+2026-11-30,1942.98,1346,359,2142,92,3.5,4.31,41.3
+```
 
 | Column | Meaning |
 |---|---|
-| `date` | The day |
 | `revenue` | Revenue for the day |
 | `active_users` | Users active that day |
 | `new_users` | First-time users |
@@ -77,19 +98,33 @@ The app reads three files from the `data/` folder next to it. The repository shi
 | `pages_per_session` | Average pages viewed per session |
 | `bounce_rate` | Share of single-page sessions, in percent |
 
-Cards use the last 7 days compared with the 7 days before; charts show the last 30 days.
+**`traffic_sources.csv`**:
 
-**`data/traffic_sources.csv`** — columns `source,sessions`, one row per source.
-
-**`data/settings.json`** — `{"display_name": "..."}`, written by the Settings page.
-
-## 🧪 Tests
-
-```bash
-python -m unittest
+```csv
+source,sessions
+Organic,23940
+Social,17010
 ```
 
-The tests cover the CSV loading (missing columns, bad values, error messages) and the card math.
+Cards compare the last 7 days with the 7 days before; charts show the last 30 days.
+
+</details>
+
+## 🏗️ How It Works
+
+```mermaid
+flowchart LR
+    A["data/*.csv"] -->|read and validate| B["load_data()"]
+    B --> C["metrics<br/>7-day cards, 30-day trends"]
+    C --> D["pages<br/>cards + charts"]
+    E["file watcher<br/>every 2 s"] -.->|file changed| B
+```
+
+- **Data layer** — parses and validates the CSVs, rejecting bad rows with a message that names the file and line.
+- **Metrics** — small pure functions (totals, averages, weighted rates, week-over-week change), covered by unit tests.
+- **Pages** — each page is a short function that composes the same building blocks: `MetricCard`, `LineChartPanel` and `DonutPanel`.
+
+The whole app lives in one readable file, so you can follow it end to end.
 
 ## 🪟 Build a Windows App
 
@@ -98,40 +133,60 @@ pip install pyinstaller
 python -m PyInstaller --noconfirm --windowed --name Aurora --collect-data customtkinter aurora_analytics_dashboard.py
 ```
 
-Then copy the `data` folder into `dist/Aurora/` and run `dist/Aurora/Aurora.exe`. The app reads `data/` next to the `.exe`, so you can update those CSV files without rebuilding.
+Copy the `data` folder into `dist/Aurora/`, then run `dist/Aurora/Aurora.exe`. The app reads `data/` next to the `.exe`, so you can update your CSVs without rebuilding.
+
+## 🧪 Tests
+
+```bash
+python -m unittest
+```
+
+Covers CSV loading (missing columns, bad values, clear error messages) and the card math.
 
 ## 📁 Project Structure
 
 ```
-aurora-analytics/
-├── aurora_analytics_dashboard.py  # Single-file application (data, UI, charts, pages)
-├── test_aurora_data.py            # Tests for CSV loading and metrics
-├── data/                          # CSV data and settings read by the app
+Aurora-analize/
+├── aurora_analytics_dashboard.py   # the app: data, metrics, UI components and pages
+├── test_aurora_data.py             # unit tests
+├── data/                           # sample CSVs and settings
+├── docs/                           # demo GIF and screenshots
 ├── requirements.txt
-├── LICENSE
-└── README.md
+└── LICENSE
 ```
-
-The app intentionally lives in one file to keep it easy to read end-to-end — ideal as a reference or portfolio piece.
 
 ## 🎨 Design Notes
 
-The color system and component structure (cards, sidebar, elevated panels, subtle hover states) are modeled after modern web dashboard conventions — the goal was to prove that Python UI work doesn't have to look like a Python UI. Key choices:
+The look is modeled on modern web dashboards: elevated cards on a deep background, one accent color per data category, and motion that explains rather than decorates.
 
-- **Color palette:** `#0b0f19` background, `#121826` surface cards, with `#6c5ce7` / `#00d2d3` / `#ff6b6b` / `#feca57` as accent colors for data categories.
-- **Motion:** all numeric counters use eased animation rather than instant text updates; charts only redraw when the data or the hovered day changes.
-- **Typography:** a clear hierarchy between labels (muted, small, uppercase-adjacent tone), values (large, bold), and deltas (color-coded, small-caps feel).
+| Role | Color |
+|---|---|
+| Background | ![#0b0f19](https://img.shields.io/badge/%230b0f19-0b0f19?style=flat-square) |
+| Cards | ![#121826](https://img.shields.io/badge/%23121826-121826?style=flat-square) |
+| Accents | ![#6c5ce7](https://img.shields.io/badge/%236c5ce7-6c5ce7?style=flat-square) ![#00d2d3](https://img.shields.io/badge/%2300d2d3-00d2d3?style=flat-square) ![#ff6b6b](https://img.shields.io/badge/%23ff6b6b-ff6b6b?style=flat-square) ![#feca57](https://img.shields.io/badge/%23feca57-feca57?style=flat-square) |
 
-## 🔧 Customization
+- **Motion** — numbers count up with easing instead of snapping into place; charts redraw only when the data or the hovered day changes.
+- **Typography** — a clear hierarchy of muted labels, large bold values and small color-coded deltas.
+- **Retheming** — every color is a constant at the top of the file, so a new theme is a one-place edit.
 
-- **Use your own data** — replace the files in `data/` with your own, keeping the same column names.
-- **Add a page** — write a function like `overview_page`, add it to `PAGES`, and add a matching item to the sidebar.
-- **Retheme** — all colors are defined as constants at the top of the file (`BG`, `CARD_BG`, `ACCENT`, etc.), so a full re-theme is a one-place edit.
+## 🔧 Make It Yours
+
+- **Use your own data** — drop your CSVs into `data/`.
+- **Add a page** — write a function like `overview_page`, register it in `PAGES` and add it to the sidebar.
+- **Change the theme** — edit the color constants (`BG`, `CARD_BG`, `ACCENT`, …).
+
+## 👤 Author
+
+Built by **Amirali** — [@AMIRSTAR1382](https://github.com/AMIRSTAR1382)
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). Free to use, modify, and build on for your own projects.
+Released under the [MIT License](LICENSE) — free to use, modify and build on.
 
 ---
 
-<p align="center">Built with Python 🐍 — showcasing frontend-grade UI/UX design translated into native desktop software.</p>
+<div align="center">
+
+Built with Python 🐍 — frontend-grade UI/UX, translated into native desktop software.
+
+</div>
