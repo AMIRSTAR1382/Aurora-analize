@@ -1,0 +1,11 @@
+# local tooling
+.claude/
+graphify-out/
+
+# Python
+__pycache__/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
