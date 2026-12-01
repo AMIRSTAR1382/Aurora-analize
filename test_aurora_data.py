@@ -67,6 +67,27 @@ class LoadDataTest(unittest.TestCase):
         self.assertDataError("traffic_sources.csv")
 
 
+class DataFolderTest(unittest.TestCase):
+    def setUp(self):
+        app, bundle = tempfile.TemporaryDirectory(), tempfile.TemporaryDirectory()
+        self.addCleanup(app.cleanup)
+        self.addCleanup(bundle.cleanup)
+        self.app, self.bundle = Path(app.name), Path(bundle.name)
+        (self.bundle / "data").mkdir()
+        (self.bundle / "data" / "daily.csv").write_text("sample", encoding="utf-8")
+
+    def test_first_run_copies_the_bundled_sample_data(self):
+        folder = aurora.ensure_data_dir(self.app, self.bundle)
+        self.assertEqual(folder, self.app / "data")
+        self.assertEqual((folder / "daily.csv").read_text(encoding="utf-8"), "sample")
+
+    def test_existing_data_is_left_alone(self):
+        (self.app / "data").mkdir()
+        (self.app / "data" / "daily.csv").write_text("mine", encoding="utf-8")
+        folder = aurora.ensure_data_dir(self.app, self.bundle)
+        self.assertEqual((folder / "daily.csv").read_text(encoding="utf-8"), "mine")
+
+
 class MetricsTest(unittest.TestCase):
     def days(self, revenues):
         return [{"revenue": r, "sessions": 200.0, "conversions": 10.0, "active_users": 50.0,

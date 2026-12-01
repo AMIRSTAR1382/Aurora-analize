@@ -9,7 +9,7 @@ Dark glassmorphism UI · real data from CSV · interactive charts · no browser 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-6c5ce7?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-00d2d3?style=flat-square)](https://github.com/TomSchimansky/CustomTkinter)
 [![Matplotlib](https://img.shields.io/badge/Charts-Matplotlib-ff6b6b?style=flat-square)](https://matplotlib.org/)
-[![Windows](https://img.shields.io/badge/App-Windows%20.exe-feca57?style=flat-square&logo=windows&logoColor=white)](#-build-a-windows-app)
+[![Download](https://img.shields.io/badge/Download-Windows%20.exe-feca57?style=flat-square&logo=windows&logoColor=white)](https://github.com/AMIRSTAR1382/Aurora-analize/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-f2f4ff?style=flat-square)](LICENSE)
 
 <br>
@@ -54,6 +54,8 @@ python aurora_analytics_dashboard.py
 ```
 
 The app opens with 60 days of sample data, so there's something to explore right away.
+
+> **No Python?** Download `Aurora.exe` from the [latest release](https://github.com/AMIRSTAR1382/Aurora-analize/releases/latest) and double-click it.
 
 ## 🧭 What's Inside
 
@@ -126,14 +128,18 @@ flowchart LR
 
 The whole app lives in one readable file, so you can follow it end to end.
 
-## 🪟 Build a Windows App
+## 🪟 Windows App
+
+Grab **`Aurora.exe`** from the [latest release](https://github.com/AMIRSTAR1382/Aurora-analize/releases/latest) — a single file, no Python needed. On first run it creates a `data` folder next to itself with the sample data; replace those CSVs with your own and the dashboard picks them up.
+
+To build it yourself:
 
 ```bash
 pip install pyinstaller
-python -m PyInstaller --noconfirm --windowed --name Aurora --collect-data customtkinter aurora_analytics_dashboard.py
+python -m PyInstaller --noconfirm --onefile --windowed --name Aurora --collect-data customtkinter --add-data "data/daily.csv;data" --add-data "data/traffic_sources.csv;data" aurora_analytics_dashboard.py
 ```
 
-Copy the `data` folder into `dist/Aurora/`, then run `dist/Aurora/Aurora.exe`. The app reads `data/` next to the `.exe`, so you can update your CSVs without rebuilding.
+The app is written to `dist/Aurora.exe`.
 
 ## 🧪 Tests
 

@@ -16,6 +16,7 @@ Run:
 import csv
 import json
 import math
+import shutil
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -63,7 +64,21 @@ matplotlib.rcParams.update({
 # DATA — CSV files in data/, next to this script (or next to Aurora.exe)
 # ---------------------------------------------------------------------------
 APP_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
-DATA_DIR = APP_DIR / "data"
+BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))  # where PyInstaller unpacks the files bundled into Aurora.exe
+
+
+def ensure_data_dir(app_dir, bundle_dir):
+    """data/ next to the app; the single-file .exe creates it from its bundled sample data on first run."""
+    folder, bundled = app_dir / "data", bundle_dir / "data"
+    if not folder.exists() and bundled.is_dir() and bundled != folder:
+        try:
+            shutil.copytree(bundled, folder)
+        except OSError:
+            return bundled  # can't write next to the .exe: show the sample data read-only
+    return folder
+
+
+DATA_DIR = ensure_data_dir(APP_DIR, BUNDLE_DIR)
 DAILY_FILE = "daily.csv"
 SOURCES_FILE = "traffic_sources.csv"
 SETTINGS_FILE = "settings.json"
